@@ -1,299 +1,483 @@
 {
-	"info": {
-		"name": "sisvoto",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-	},
-	"item": [
-		{
-			"name": "eleicao",
-			"item": [
-				{
-					"name": "get",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleicao",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleicao"]
-						}
-					}
-				},
-				{
-					"name": "get {id}",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleicao/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleicao", "1"]
-						}
-					}
-				},
-				{
-					"name": "post",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"titulo\": \"Eleição Diretoria 2026\",\n  \"statusEleicao\": \"CADASTRADA\",\n  \"inicio\": \"2026-12-10T08:00:00\",\n  \"fim\": \"2026-12-10T18:00:00\"\n}"
-						},
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleicao",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleicao"]
-						}
-					}
-				},
-				{
-					"name": "put {id}",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"titulo\": \"Eleição Diretoria 2026\",\n  \"statusEleicao\": \"ABERTA\",\n  \"inicio\": \"2026-12-10T08:00:00\",\n  \"fim\": \"2026-12-10T18:00:00\"\n}"
-						},
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleicao/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleicao", "1"]
-						}
-					}
-				},
-				{
-					"name": "delete {id}",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleicao/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleicao", "1"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "candidato",
-			"item": [
-				{
-					"name": "get",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/candidatos",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "candidatos"]
-						}
-					}
-				},
-				{
-					"name": "get {id}",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/candidatos/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "candidatos", "1"]
-						}
-					}
-				},
-				{
-					"name": "post",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"nome\": \"Maria Silva\",\n  \"numero\": 10,\n  \"eleicaoId\": 1\n}"
-						},
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/candidatos",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "candidatos"]
-						}
-					}
-				},
-				{
-					"name": "put {id}",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"nome\": \"Maria Silva Atualizada\",\n  \"numero\": 15,\n  \"eleicaoId\": 1\n}"
-						},
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/candidatos/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "candidatos", "1"]
-						}
-					}
-				},
-				{
-					"name": "delete {id}",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/candidatos/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "candidatos", "1"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "eleitor",
-			"item": [
-				{
-					"name": "get",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleitores",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleitores"]
-						}
-					}
-				},
-				{
-					"name": "get {id}",
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleitores/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleitores", "1"]
-						}
-					}
-				},
-				{
-					"name": "post",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"nome\": \"João Souza\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-05-15\",\n  \"categoriaEleitor\": \"DISCENTE\",\n  \"eleicaoId\": 1\n}"
-						},
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleitores",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleitores"]
-						}
-					}
-				},
-				{
-					"name": "put {id}",
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"nome\": \"João Souza Atualizado\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-05-15\",\n  \"categoriaEleitor\": \"DOCENTE\",\n  \"eleicaoId\": 1\n}"
-						},
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleitores/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleitores", "1"]
-						}
-					}
-				},
-				{
-					"name": "delete {id}",
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/eleitores/1",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "eleitores", "1"]
-						}
-					}
-				}
-			]
-		},
-		{
-			"name": "votos",
-			"item": [
-				{
-					"name": "post",
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"chaveVotacao\": \"00000000-0000-0000-0000-000000000000\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-05-15\"\n}"
-						},
-						"url": {
-							"raw": "localhost:8080/sisvoto/api/votos",
-							"host": ["localhost"],
-							"port": "8080",
-							"path": ["sisvoto", "api", "votos"]
-						}
-					}
-				}
-			]
-		}
-	]
+  "info": {
+    "name": "sisvoto",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "chaveVotacao",
+      "value": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "item": [
+    {
+      "name": "eleicao",
+      "item": [
+        {
+          "name": "get",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleicao",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleicao"
+              ]
+            }
+          }
+        },
+        {
+          "name": "get {id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleicao/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleicao",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Eleição Diretoria 2026\",\n  \"statusEleicao\": \"CADASTRADA\",\n  \"inicio\": \"2026-12-10T00:00:00\",\n  \"fim\": \"2026-12-11T23:59:59\"\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleicao",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleicao"
+              ]
+            }
+          }
+        },
+        {
+          "name": "put {id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Eleição Diretoria 2026\",\n  \"statusEleicao\": \"ABERTA\",\n  \"inicio\": \"2026-12-10T00:00:00\",\n  \"fim\": \"2026-12-11T23:59:59\"\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleicao/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleicao",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "delete {id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleicao/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleicao",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "candidato",
+      "item": [
+        {
+          "name": "get",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/candidatos",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "candidatos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "get {id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/candidatos/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "candidatos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"numero\": 10,\n  \"eleicaoId\": 1\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/candidatos",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "candidatos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "put {id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva Atualizada\",\n  \"numero\": 15,\n  \"eleicaoId\": 1\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/candidatos/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "candidatos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "delete {id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/candidatos/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "candidatos",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "eleitor",
+      "item": [
+        {
+          "name": "get",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleitores",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleitores"
+              ]
+            }
+          }
+        },
+        {
+          "name": "get {id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleitores/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleitores",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Souza\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-05-15\",\n  \"categoriaEleitor\": \"DISCENTE\",\n  \"eleicaoId\": 1\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleitores",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleitores"
+              ]
+            }
+          }
+        },
+        {
+          "name": "put {id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Souza Atualizado\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-05-15\",\n  \"categoriaEleitor\": \"DOCENTE\",\n  \"eleicaoId\": 1\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleitores/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleitores",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "delete {id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleitores/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleitores",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "votos",
+      "item": [
+        {
+          "name": "post",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chaveVotacao\": \"{{chaveVotacao}}\",\n  \"cpf\": \"12345678900\",\n  \"dataNascimento\": \"2000-05-15\",\n  \"tipoVoto\": \"CANDIDATO\",\n  \"numeroCandidato\": 10\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/votos",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "votos"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "apuracao",
+      "item": [
+        {
+          "name": "put encerrar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Eleição Diretoria 2026\",\n  \"statusEleicao\": \"ENCERRADA\",\n  \"inicio\": \"2026-12-10T00:00:00\",\n  \"fim\": \"2026-12-11T23:59:59\"\n}"
+            },
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleicao/1",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleicao",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "get {id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/sisvoto/api/eleicao/1/apuracao",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "sisvoto",
+                "api",
+                "eleicao",
+                "1",
+                "apuracao"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
 }

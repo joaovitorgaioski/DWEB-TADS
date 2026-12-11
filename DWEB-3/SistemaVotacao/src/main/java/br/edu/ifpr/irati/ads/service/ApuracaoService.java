@@ -41,20 +41,20 @@ public class ApuracaoService {
         }
 
         long totalAptos = eleitorRepository.countByEleicao(eleicao);
-        long abstencoes = eleitorRepository.countByEleicaoAndJaVotouFalse(eleicao);
+        long totalAbstencoes = eleitorRepository.countByEleicaoAndJaVotouFalse(eleicao);
         long totalBrancos = votoRepository.countByEleicaoAndTipoVoto(eleicao, TipoVoto.BRANCO);
         long totalNulos = votoRepository.countByEleicaoAndTipoVoto(eleicao, TipoVoto.NULO);
         long totalVotos = votoRepository.countByEleicao(eleicao);
 
-        double percentualAbstencoes = calcularPercentual(abstencoes, totalAptos);
-        double percentualBrancos = calcularPercentual(totalBrancos, totalVotos);
-        double percentualNulos = calcularPercentual(totalNulos, totalVotos);
+        double percentualAbstencoes = (double) totalAbstencoes / totalAptos;
+        double percentualBrancos = (double) totalBrancos / totalVotos;
+        double percentualNulos = (double) totalNulos / totalVotos;
 
         List<CandidatoApuracaoDTO> candidatosApurados = candidatoRepository.findByEleicao(eleicao)
                 .stream()
                 .map(candidato -> {
                     long votosCandidato = votoRepository.countByEleicaoAndCandidato(eleicao, candidato);
-                    double percentual = calcularPercentual(votosCandidato, totalVotos);
+                    double percentual = (double) votosCandidato / totalVotos;
                     return new CandidatoApuracaoDTO(
                             candidato.getNome(),
                             candidato.getNumero(),
@@ -67,19 +67,15 @@ public class ApuracaoService {
         return new ApuracaoDTO(
                 eleicao.getId(),
                 eleicao.getTitulo(),
+                totalAptos,
                 totalVotos,
+                totalNulos,
+                totalBrancos,
+                totalAbstencoes,
                 percentualNulos,
                 percentualBrancos,
                 percentualAbstencoes,
                 candidatosApurados
         );
-    }
-
-    private double calcularPercentual(long parte, long total) {
-        if (total == 0) {
-            return 0.0;
-        }
-        double percentual = (parte * 100.0) / total;
-        return Math.round(percentual * 100.0) / 100.0;
     }
 }
